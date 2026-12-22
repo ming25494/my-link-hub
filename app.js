@@ -23,25 +23,41 @@ export const SESSION_LINKS = [
 ];
 
 export const PUBLIC_SITE_LINKS = [
-  { id: 'site-huiliu', title: '汇流 · 猫咪 AI 工作台（公网）', url: 'https://ming25494.github.io/huiliu-workspace/', category: 'AI 对话与创作', tags: ['公网', 'AI 工作台'], note: '功能：多模型 AI 对话工作区，可接入 WorkBuddy / Antigravity，按模型独立保存对话', favorite: true, env: 'online', source: 'site' },
-  { id: 'site-kezhuyitou', title: '可猪一头 · 办公百宝箱（公网）', url: 'https://ming25494.github.io/kezhuyitou/', category: '办公效率与工具箱', tags: ['公网', '办公'], note: '功能：公开展示版办公工具箱，含文档处理、会议助手、语音转文字、表格与票据台账', favorite: false, env: 'online', source: 'site' },
+  { id: 'site-huiliu', projectKey: 'huiliu-workspace', title: '汇流 · 猫咪 AI 工作台（公网）', url: 'https://ming25494.github.io/huiliu-workspace/', category: 'AI 对话与创作', tags: ['公网', 'AI 工作台'], note: '功能：多模型 AI 对话工作区，可接入 WorkBuddy / Antigravity，按模型独立保存对话', favorite: true, env: 'online', source: 'site' },
+  { id: 'site-kezhuyitou', projectKey: 'kezhuyitou', title: '可猪一头 · 办公百宝箱（公网）', url: 'https://ming25494.github.io/kezhuyitou/', category: '办公效率与工具箱', tags: ['公网', '办公'], note: '功能：公开展示版办公工具箱，含文档处理、会议助手、语音转文字、表格与票据台账', favorite: false, env: 'online', source: 'site' },
   { id: 'site-slowride', title: '慌啥子嘛，慢慢来', url: 'https://ming25494.github.io/slow-ride/', category: '生活与兴趣展示', tags: ['公网', 'SVG 动画'], note: '功能：SVG 海岸骑行互动展示页，可调骑行速度并联动副歌音频循环', favorite: false, env: 'online', source: 'site' }
 ];
 
 export const LOCAL_LINKS = [
   { id: 'local-link-hub', title: '网址入口 · 我的工作台', url: 'http://127.0.0.1:4173/', category: '网址与书签管理', tags: ['本地', '网址入口'], note: '功能：个人网址聚合页，支持搜索、分类、收藏、书签导入与 JSON 备份 · 4173 端口', favorite: true, env: 'local', source: 'local' },
-  { id: 'local-huiliu', title: '汇流 · 猫咪 AI 工作区（本地）', url: 'http://127.0.0.1:4317/', category: 'AI 对话与创作', tags: ['本地', 'AI 工作台'], note: '功能：本地多模型 AI 对话，网页内直连 WorkBuddy / Antigravity，API Key 暂存本机内存 · 4317 端口', favorite: true, env: 'local', source: 'local' },
+  { id: 'local-huiliu', projectKey: 'huiliu-workspace', title: '汇流 · 猫咪 AI 工作区（本地）', url: 'http://127.0.0.1:4317/', category: 'AI 对话与创作', tags: ['本地', 'AI 工作台'], note: '功能：本地多模型 AI 对话，网页内直连 WorkBuddy / Antigravity，API Key 暂存本机内存 · 4317 端口', favorite: true, env: 'local', source: 'local' },
   { id: 'local-qianchuan', title: '千川素材 · 爆款拆解（起号工作台）', url: 'http://127.0.0.1:8765/', category: '电商素材与编导', tags: ['本地', '千川', '电商'], note: '功能：按千川账户 ID 只读抓取近 7 天消耗 Top10，下载视频抽帧、八类自动归类并出报告入库 · 8765 端口', favorite: true, env: 'local', source: 'local' },
   { id: 'local-rea-video', title: 'rea-video · 视频逆向拆解', url: 'http://127.0.0.1:8766/', category: '电商素材与编导', tags: ['本地', '视频拆解'], note: '功能：逐镜头逆向拆解视频，识别实拍/AI/3D，含字幕 OCR、剪辑包装、声音分离与复刻方案 · 8766 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-director', title: '编导工作台 · Director Workbench', url: 'http://127.0.0.1:8767/', category: '电商素材与编导', tags: ['本地', '编导', '混剪'], note: '功能：四阶段编导流程，含热点榜、拆片反推、爆款升级、AI 创作画布、千川一键混剪与合规查重 · 8767 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-rea-workbench', title: '一键拆解复刻工作台', url: 'http://127.0.0.1:3847/', category: '开发与工具调试', tags: ['本地', '复刻'], note: '功能：关键词发现软件/网址 → 独立拆解 → 执行难度评分 → 生成可运行复刻项目 · 3847 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-craft-studio', title: 'Craft Anything Studio', url: 'http://127.0.0.1:8901/', category: '开发与工具调试', tags: ['本地', '工具调试'], note: '功能：334 个工具按 toolset 分组的运行调试台，选择工具并执行查看输出 · 8901 端口', favorite: false, env: 'local', source: 'local' },
-  { id: 'local-kezhuyitou', title: '可猪一头 · 办公百宝箱（本地）', url: 'http://127.0.0.1:18765/', category: '办公效率与工具箱', tags: ['本地', '办公'], note: '功能：本地优先的办公处理台，支持格式转换、OCR、PDF 合并拆分、会议助手、文件搜索与票据台账 · 18765 端口', favorite: false, env: 'local', source: 'local' },
+  { id: 'local-kezhuyitou', projectKey: 'kezhuyitou', title: '可猪一头 · 办公百宝箱（本地）', url: 'http://127.0.0.1:18765/', category: '办公效率与工具箱', tags: ['本地', '办公'], note: '功能：本地优先的办公处理台，支持格式转换、OCR、PDF 合并拆分、会议助手、文件搜索与票据台账 · 18765 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-family-menu', title: '小家厨房 · 家庭菜单', url: 'http://127.0.0.1:18766/', category: '生活与兴趣展示', tags: ['本地', '家庭菜单'], note: '功能：家庭共同点菜、中晚餐日历排期、今日买菜清单与成员实时同步 · 18766 端口', favorite: false, env: 'local', source: 'local' }
 ];
 
 export { CHROME_BOOKMARKS };
-export const ALL_PRESET_LINKS = [...SESSION_LINKS, ...PUBLIC_SITE_LINKS, ...LOCAL_LINKS, ...CHROME_BOOKMARKS];
+const LEGACY_PROJECT_KEYS = { 'site-huiliu': 'huiliu-workspace', 'local-huiliu': 'huiliu-workspace', 'site-kezhuyitou': 'kezhuyitou', 'local-kezhuyitou': 'kezhuyitou' };
+export function dedupeProjectLinks(links) {
+  const result = [];
+  const positions = new Map();
+  for (const link of links) {
+    const key = link.projectKey || LEGACY_PROJECT_KEYS[link.id];
+    if (!key || !positions.has(key)) {
+      if (key) positions.set(key, result.length);
+      result.push(link);
+      continue;
+    }
+    const position = positions.get(key);
+    if (result[position].env !== 'online' && link.env === 'online') result[position] = link;
+  }
+  return result;
+}
+export const ALL_PRESET_LINKS = dedupeProjectLinks([...SESSION_LINKS, ...PUBLIC_SITE_LINKS, ...LOCAL_LINKS, ...CHROME_BOOKMARKS]);
 
 export function normalizeUrl(value) {
   let input = String(value || '').trim();
@@ -129,7 +145,11 @@ if (typeof document !== 'undefined') {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved !== null) {
         const data = JSON.parse(saved);
-        if (Array.isArray(data)) return data;
+        if (Array.isArray(data)) {
+          const deduped = dedupeProjectLinks(data);
+          if (deduped.length !== data.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(deduped));
+          return deduped;
+        }
       }
     } catch { /* ignore corrupt local data and show the demo */ }
     let personal = [];
@@ -141,7 +161,7 @@ if (typeof document !== 'undefined') {
     const seen = new Set(seeded.map(link => link.url));
     return [...seeded, ...personal.filter(link => !seen.has(link.url))];
   }
-  function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.links)); render(); }
+  function persist() { state.links = dedupeProjectLinks(state.links); localStorage.setItem(STORAGE_KEY, JSON.stringify(state.links)); render(); }
   function toast(message) {
     const box = $('toast'); box.textContent = message; box.classList.add('show');
     clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => box.classList.remove('show'), 2100);
