@@ -21,6 +21,7 @@
 
 ## 数据和导入
 
+- 28 个预置网址卡片显示对应网页预览图；不可用的本地入口显示状态占位图，本地页面截图模糊处理后再随静态资源发布。
 - 按**功能**把 28 个预置网址分为 8 类：AI 对话与创作、电商素材与编导、开发与工具调试、办公效率与工具箱、网址与书签管理、界面与后台设计参考、资讯与社区频道、生活与兴趣展示；每条卡片备注以「功能：」开头说明具体用途，卡片右下角标出「本地 / 公网」。
 - 含本机 Google Chrome 的 9 条书签（`chrome-bookmarks.js`，带「Chrome 书签」标签），已按功能混入各分类。
 - 顶部「↻ 同步书签」按钮：点击后本机服务 `POST /api/sync-chrome-bookmarks` 读取 `Default/AccountBookmarks` 与 `Default/Bookmarks` 各配置，按功能规则归类、按网址去重，写回 `chrome-bookmarks.js` 并把新条目合并进当前页面、立即保存到 localStorage；已存在的条目去重不重复添加。命令行等价操作为 `node import-chrome-bookmarks.mjs`。

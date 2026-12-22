@@ -1,0 +1,127 @@
+网址入口网页预览验证记录
+日期：2026-12-22
+任务：28 个网址卡片显示对应网页预览图；离线入口用明确说明的预览占位图。
+方法：现有 Playwright 1.65.1（Apache-2.0），Chrome headless；没有增加运行时依赖。
+绑定记录：parent path/SHA、next revision、candidate path 均未由本轮指定，记为 PLACEHOLDER。
+原始源 SHA-256（修改前备份）：
+app.js d777b562f9c426fd871fd8bdf5d976d3b5817b3ed61b6bcaf53088198d1ec6bc bytes=26752
+styles.css bef806588e10b05737b88dffa94292253821275239d51e13b4ad67befb8929db bytes=12749
+app.test.mjs 81a52ea5c88d6917f62b1de481bd077d891a82fdbf1f88e8457a2156d98c6cab bytes=8063
+
+COMMAND ["node", "--check", "app.js"]
+STDOUT
+
+STDERR
+
+EXIT 0
+
+COMMAND ["node", "--check", "app.test.mjs"]
+STDOUT
+
+STDERR
+
+EXIT 0
+
+COMMAND ["npm", "test"]
+STDOUT
+
+> my-link-hub@0.1.0 test
+> node --test
+
+✔ preset links are deduplicated and grouped by function (2.197583ms)
+✔ all preset links resolve to a captured image or explicit placeholder (0.104333ms)
+✔ site icon URLs follow each website origin and have a fallback (0.121042ms)
+✔ functional categories cover the intended websites and env badges (0.48375ms)
+✔ deduplicates matching local and public projects in favor of public URLs, including legacy saved IDs (0.109333ms)
+✔ migrates existing saved links to include the new 5173 local entry (0.126125ms)
+✔ normalizes bare domains and preserves valid URL paths (0.11225ms)
+✔ rejects unsupported or malformed URLs (0.445166ms)
+✔ filters by category, favorites, title, domain, note and tag (0.090542ms)
+✔ imports Netscape bookmark HTML and skips unsafe entries (0.4745ms)
+✔ imports validated JSON link arrays (0.419167ms)
+✔ sync merge adds new Chrome bookmarks only once and preserves existing entries (7.662084ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.023792
+
+STDERR
+
+EXIT 0
+
+COMMAND ["node", "preview-evidence/inspect.mjs"]
+STDOUT
+{"desktop":{"cards":28,"images":[{"src":"previews/chrome-2fa-fun.jpg","ok":true},{"src":"previews/local-director.jpg","ok":true},{"src":"previews/local-ecommerce-ops-5173.jpg","ok":true},{"src":"previews/site-slowride.jpg","ok":true},{"src":"previews/site-huiliu.jpg","ok":true},{"src":"previews/site-kezhuyitou.jpg","ok":true},{"src":"previews/local-qianchuan.jpg","ok":true},{"src":"previews/site-link-hub.jpg","ok":true},{"src":"previews/site-family-menu.jpg","ok":true},{"src":"previews/local-rea-workbench.jpg","ok":true},{"src":"previews/chrome-yuanflow.jpg","ok":true},{"src":"previews/chrome-zdnbapi-tg.jpg","ok":true},{"src":"previews/chrome-artcraft.jpg","ok":true},{"src":"previews/chrome-beatra.jpg","ok":true},{"src":"previews/local-craft-studio.jpg","ok":true},{"src":"previews/chrome-craft-release.jpg","ok":true},{"src":"previews/local-github-daily-dashboard-8769.jpg","ok":true},{"src":"previews/session-homepage.jpg","ok":true},{"src":"previews/session-linear.jpg","ok":true},{"src":"previews/session-linkding.jpg","ok":true},{"src":"previews/session-linkwarden.jpg","ok":true},{"src":"previews/chrome-openminds-tg.jpg","ok":true},{"src":"previews/chrome-openminds-login.jpg","ok":true},{"src":"previews/session-raycast.jpg","ok":true},{"src":"previews/local-rea-video.jpg","ok":true},{"src":"previews/session-shadcn-admin.jpg","ok":true},{"src":"previews/chrome-tuomi-playground.jpg","ok":true},{"src":"previews/session-vercel-redesign.jpg","ok":true}],"fallbacks":0,"overflow":false},"mobile":{"cards":28,"overflow":false}}
+
+STDERR
+
+EXIT 0
+
+COMMAND ["git", "diff", "--check"]
+STDOUT
+
+STDERR
+
+EXIT 0
+
+COMMAND ["sh", "preview-evidence/ROLLBACK.sh", "preview-evidence/rollback-check"]
+STDOUT
+
+STDERR
+
+EXIT 0
+ROLLBACK app.js original_sha256=d777b562f9c426fd871fd8bdf5d976d3b5817b3ed61b6bcaf53088198d1ec6bc restored_sha256=d777b562f9c426fd871fd8bdf5d976d3b5817b3ed61b6bcaf53088198d1ec6bc identical=True
+ROLLBACK styles.css original_sha256=bef806588e10b05737b88dffa94292253821275239d51e13b4ad67befb8929db restored_sha256=bef806588e10b05737b88dffa94292253821275239d51e13b4ad67befb8929db identical=True
+ROLLBACK app.test.mjs original_sha256=81a52ea5c88d6917f62b1de481bd077d891a82fdbf1f88e8457a2156d98c6cab restored_sha256=81a52ea5c88d6917f62b1de481bd077d891a82fdbf1f88e8457a2156d98c6cab identical=True
+
+RESULTS
+image manifest: 28 entries; file-backed: 28; unavailable live page: http://127.0.0.1:3847/; its preview is a labeled stopped-service placeholder.
+All local screenshot assets are blurred before publication to avoid exposing local business data.
+UI check: desktop 28 cards/images, fallback slots=0, horizontal overflow=False; mobile overflow=False.
+
+DELIVERABLE ARTIFACTS (reopened; text first line, binary image magic bytes):
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/README.md | relative=README.md | bytes=3210 | sha256=83813c004338cac6ef063cd2e16c9589c94cda4f8d92f62e35c72b77b23332ec | readback=# 我的网址入口
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/app.js | relative=app.js | bytes=28192 | sha256=887f8265127a4da28903f4d45eb0447aeaddaafa86b7f52b87831882d92d71d0 | readback=import { PAGE_PREVIEWS } from './previews.js';
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/styles.css | relative=styles.css | bytes=14094 | sha256=1cc6f3bfc8c46a76668ef1474e910f1c39ef90ff8a6529bf929eb45cb4a2dfe2 | readback=:root{color-scheme:light;--ink:#182b49;--muted:#8391a7;--line:#e7edf5;--blue:#2869e8;--blue-deep:#1951c7;--blue-pale:#edf4ff;--canvas:#f5f8fc;--white:#fff;--sha
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/app.test.mjs | relative=app.test.mjs | bytes=8811 | sha256=0c0ab1d05d632bd4bf179c2da557714a362f789e3775545db358a33647d993ea | readback=import test from 'node:test';
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews.js | relative=previews.js | bytes=4781 | sha256=d452cb60686ce5e216d3e641531cb0e3386fe63973fd460fff7ebf98b585a61a | readback=// Captured webpage previews; unavailable pages explicitly marked.
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/capture-previews.mjs | relative=capture-previews.mjs | bytes=2785 | sha256=66030e28d456cd0d98280fcbf0a83261957d88385dcd8fce5c6ba49173e634a8 | readback=import { chromium } from '/Users/a11/orca/projects/电商实现打造/app/node_modules/.pnpm/playwright@1.65.1/node_modules/playwright/index.mjs';
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/preview-evidence/ROLLBACK.sh | relative=preview-evidence/ROLLBACK.sh | bytes=179 | sha256=cba769c71632fcb7353622e853ec9b6fc2cb9b0ec29abeaab60ec211fcb61bb3 | readback=#!/bin/sh
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/preview-evidence/inspect.mjs | relative=preview-evidence/inspect.mjs | bytes=2363 | sha256=8edf241131552e40bd06e7eaa9cd31bcda4613b89931af4d7e14a30835996f64 | readback=import { chromium } from '/Users/a11/orca/projects/电商实现打造/app/node_modules/.pnpm/playwright@1.65.1/node_modules/playwright/index.mjs';
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/preview-evidence/capture-results.json | relative=preview-evidence/capture-results.json | bytes=4684 | sha256=b8b8ce180eee46be508b99042475eb93f46e36292f2b6f7fc1142f13908ab118 | readback={
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/preview-evidence/ui-results.json | relative=preview-evidence/ui-results.json | bytes=2551 | sha256=713cbefb2c805e733ee1095741a87b6c13808ae570e23a50fa57d3a11d17ca53 | readback={
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/preview-evidence/contact-sheet.jpg | relative=preview-evidence/contact-sheet.jpg | bytes=324270 | sha256=71eb6aa31af49964d94ec1c8eac4e8b7c624093113a47397c9976cfc3868aeb3 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/preview-evidence/desktop.jpg | relative=preview-evidence/desktop.jpg | bytes=383655 | sha256=f71e52ad8b23b5aaf8125df9e4c2f81ee00df1073231f1d9c6c96825d83faef1 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/preview-evidence/mobile.jpg | relative=preview-evidence/mobile.jpg | bytes=347658 | sha256=6d5e4bb95db2735802d9990191dd90cbf8d0d6ad0a4abe76183bfd199d6f82bc | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-2fa-fun.jpg | relative=previews/chrome-2fa-fun.jpg | bytes=13640 | sha256=2c8e6f00599c8d46e04e0002b14fc5bd84bf51f2ca492fa4b243ace59e153ff1 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-artcraft.jpg | relative=previews/chrome-artcraft.jpg | bytes=67827 | sha256=f13feba335ce0f435aa9a1439a003a9a285c0e79a674f991272243ac54e0cd8e | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-beatra.jpg | relative=previews/chrome-beatra.jpg | bytes=29315 | sha256=82af2de974c78549d775abd563b85f82d69ac292593898c9d7c34584970a0519 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-craft-release.jpg | relative=previews/chrome-craft-release.jpg | bytes=73935 | sha256=06e9bcfde10f4276000240ef230d7074442e38fbcc7a8a4bbed0cd5b0ceaa65e | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-openminds-login.jpg | relative=previews/chrome-openminds-login.jpg | bytes=6046 | sha256=0b5726b1610e5d745b0368ee08f285a146f9e4bc23d963e47eb89905233c0d00 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-openminds-tg.jpg | relative=previews/chrome-openminds-tg.jpg | bytes=101678 | sha256=82acc4ee5375a3cd61011d232bfdf9180c1748511a074c05d37f5675061b47d2 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-tuomi-playground.jpg | relative=previews/chrome-tuomi-playground.jpg | bytes=16946 | sha256=c79be91d83bc276b7c803c763bd194dba41358cbbf8144a75d2ff0b36d2447c4 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-yuanflow.jpg | relative=previews/chrome-yuanflow.jpg | bytes=29001 | sha256=78b31c4473bd71c4541863796931d074a4fafa0db6789cfae9f05de81d288aca | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/chrome-zdnbapi-tg.jpg | relative=previews/chrome-zdnbapi-tg.jpg | bytes=67940 | sha256=75b18c7ea78d37dc42f6f6256d2067864000b6f806fb3da7657ba9617d6732f4 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/local-craft-studio.jpg | relative=previews/local-craft-studio.jpg | bytes=8936 | sha256=dc190ee07a94fd8071de4e622c2276de0ef9933d1e48f09c69cb4f8fd2bab87e | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/local-director.jpg | relative=previews/local-director.jpg | bytes=8260 | sha256=c1d74abe49cfdf91dad317ea5d337628eac6b3c318b597359825b005f1845dc7 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/local-ecommerce-ops-5173.jpg | relative=previews/local-ecommerce-ops-5173.jpg | bytes=13728 | sha256=bdf94ebf7cd331684fbf4d0759670b3638caa178ab695b3de58aca12f65bd007 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/local-github-daily-dashboard-8769.jpg | relative=previews/local-github-daily-dashboard-8769.jpg | bytes=14826 | sha256=503ed499459008404100a6a00f7fa9171f7c0865108e648f4488e08f1afade6e | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/local-qianchuan.jpg | relative=previews/local-qianchuan.jpg | bytes=14992 | sha256=8f2652f5d9e7f341c4c247a3f3f311a1a579ac31d7693f3d2878f19f4813121f | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/local-rea-video.jpg | relative=previews/local-rea-video.jpg | bytes=11203 | sha256=71f07c7e9ce051b8d9a8ef22abf87f7e46c82f9a572c0cabf762143b52b68d7b | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/local-rea-workbench.jpg | relative=previews/local-rea-workbench.jpg | bytes=11678 | sha256=4fe072ea68cbd31a7345782d12e7160a3bf49125cb8d363de223b295fb7a0076 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/session-homepage.jpg | relative=previews/session-homepage.jpg | bytes=42379 | sha256=4e037091d5b5197849573b4b44f6536ebc57bc704645014cb2b628c9dd2f2c2b | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/session-linear.jpg | relative=previews/session-linear.jpg | bytes=33084 | sha256=e5e7663cf6b245d122dfdfee7ba733cc4f8cce0b08efa3d238f3874a4b5e9f9a | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/session-linkding.jpg | relative=previews/session-linkding.jpg | bytes=44782 | sha256=aa7b4c6408e3527e914852d120aa2bf1592d9dfb191936b389d7e8fc433d50de | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/session-linkwarden.jpg | relative=previews/session-linkwarden.jpg | bytes=66309 | sha256=1378f17aaa36b4fc87671a3d19e3df48893331f951eeffdb312e7c7c5ccfdfef | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/session-raycast.jpg | relative=previews/session-raycast.jpg | bytes=38574 | sha256=a6dec2b187517e3289b30b46227af86de423ee886d985df7322f6d35ba66b5ad | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/session-shadcn-admin.jpg | relative=previews/session-shadcn-admin.jpg | bytes=61082 | sha256=797a5dac0aa8001652200ddf7658be515ebd453b3b9d52cb7caa02facba8c0e1 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/session-vercel-redesign.jpg | relative=previews/session-vercel-redesign.jpg | bytes=37814 | sha256=a6801be0adccd64ed6b4ef007cc35cf0dbee1895c650980d1d3794b8609db428 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-family-menu.jpg | relative=previews/site-family-menu.jpg | bytes=25543 | sha256=b25235e9dc0804df3007512cc6472516c0fc115d784255438e7e8849d01ed7f4 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-huiliu.jpg | relative=previews/site-huiliu.jpg | bytes=29523 | sha256=a90aadeca88f6391652e6baf570bf83769613646206c6cb105c8735a6bb18592 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-kezhuyitou.jpg | relative=previews/site-kezhuyitou.jpg | bytes=60210 | sha256=69bb53c8b76f094a488c5c55f0a194b6f2879001e7f44503220eb7f4549301d3 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-link-hub.jpg | relative=previews/site-link-hub.jpg | bytes=58790 | sha256=16041bb2fb08681c0685f153eae64b6f7ded48425e23e5f1da26ffe6c3567827 | readback=ffd8ff
+/Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-slowride.jpg | relative=previews/site-slowride.jpg | bytes=50183 | sha256=3e69c4f64f57e2009be0364c2dca40f3e8f8a86d943f37f256702bb0da358e85 | readback=ffd8ff

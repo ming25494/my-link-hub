@@ -1,3 +1,4 @@
+import { PAGE_PREVIEWS } from './previews.js';
 import { CHROME_BOOKMARKS } from './chrome-bookmarks.js';
 
 export const STORAGE_KEY = 'my-link-hub-v7';
@@ -146,6 +147,22 @@ function escapeHtml(value) {
 }
 function makeId() { return (globalThis.crypto?.randomUUID?.() || 'link-' + Date.now() + '-' + Math.random().toString(36).slice(2)); }
 function getDomain(value) { try { return new URL(value).hostname.replace(/^www\./, ''); } catch { return value; } }
+export function previewForUrl(value) {
+  const preview = PAGE_PREVIEWS[value];
+  return preview?.file || '';
+}
+function previewMarkup(link) {
+  const file = previewForUrl(link.url);
+  return '<div class="site-preview">' + (file
+    ? '<img src="' + escapeHtml(file) + '" alt="' + escapeHtml(link.title) + ' 网页预览" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="preview-unavailable" hidden>预览暂不可用</span>'
+    : '<span class="preview-unavailable">' + escapeHtml(link.title) + '<small>预览暂不可用</small></span>') + '</div>';
+}
+export function siteIconSources(value) {
+  try {
+    const origin = new URL(value).origin;
+    return [origin + '/favicon.ico', new URL(value).hostname === '127.0.0.1' ? origin + '/favicon.svg' : 'https://www.google.com/s2/favicons?domain_url=' + encodeURIComponent(origin) + '&sz=64'];
+  } catch { return ['', '']; }
+}
 
 if (typeof document !== 'undefined') {
   const $ = id => document.getElementById(id);
@@ -206,7 +223,9 @@ if (typeof document !== 'undefined') {
     $('linkGrid').innerHTML = items.map(link => {
       const initials = escapeHtml((link.title || '↗').trim().slice(0, 1).toUpperCase());
       const tags = (link.tags || []).slice(0, 3).map(tag => '<span class="tag">' + escapeHtml(tag) + '</span>').join('');
-      return '<article class="link-card"><a class="card-link" href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer" aria-label="打开 ' + escapeHtml(link.title) + '"></a><div class="card-top"><span class="site-avatar">' + initials + '</span><div class="site-main"><strong class="site-title">' + escapeHtml(link.title) + '</strong><div class="site-domain">' + escapeHtml(getDomain(link.url)) + '</div></div><div class="card-menu"><button class="card-action favorite ' + (link.favorite ? 'on' : '') + '" data-action="favorite" data-id="' + escapeHtml(link.id) + '" title="' + (link.favorite ? '取消收藏' : '收藏') + '" aria-label="' + (link.favorite ? '取消收藏' : '收藏') + '">' + (link.favorite ? '★' : '☆') + '</button><button class="card-action" data-action="edit" data-id="' + escapeHtml(link.id) + '" title="编辑" aria-label="编辑">✎</button><button class="card-action" data-action="delete" data-id="' + escapeHtml(link.id) + '" title="删除" aria-label="删除">×</button></div></div><p class="site-note">' + escapeHtml(link.note || '添加一条备注') + '</p><div class="card-bottom"><span class="tag category-tag">' + escapeHtml(link.category || '未分类') + '</span>' + tags + '<span class="env-badge ' + (link.env === 'local' ? 'local' : 'online') + '">' + (link.env === 'local' ? '本地' : '公网') + '</span><span class="open-mark">↗</span></div></article>';
+      const [iconUrl, fallbackIconUrl] = siteIconSources(link.url);
+      const icon = '<img class="site-icon" src="' + escapeHtml(iconUrl) + '" alt="" loading="lazy" data-fallback="' + escapeHtml(fallbackIconUrl) + '" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\';}else{this.hidden=true;this.nextElementSibling.hidden=false}"><span class="avatar-fallback" hidden>' + initials + '</span>';
+      return '<article class="link-card">' + previewMarkup(link) + '<a class="card-link" href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer" aria-label="打开 ' + escapeHtml(link.title) + '"></a><div class="card-top"><span class="site-avatar">' + icon + '</span><div class="site-main"><strong class="site-title">' + escapeHtml(link.title) + '</strong><div class="site-domain">' + escapeHtml(getDomain(link.url)) + '</div></div><div class="card-menu"><button class="card-action favorite ' + (link.favorite ? 'on' : '') + '" data-action="favorite" data-id="' + escapeHtml(link.id) + '" title="' + (link.favorite ? '取消收藏' : '收藏') + '" aria-label="' + (link.favorite ? '取消收藏' : '收藏') + '">' + (link.favorite ? '★' : '☆') + '</button><button class="card-action" data-action="edit" data-id="' + escapeHtml(link.id) + '" title="编辑" aria-label="编辑">✎</button><button class="card-action" data-action="delete" data-id="' + escapeHtml(link.id) + '" title="删除" aria-label="删除">×</button></div></div><p class="site-note">' + escapeHtml(link.note || '添加一条备注') + '</p><div class="card-bottom"><span class="tag category-tag">' + escapeHtml(link.category || '未分类') + '</span>' + tags + '<span class="env-badge ' + (link.env === 'local' ? 'local' : 'online') + '">' + (link.env === 'local' ? '本地' : '公网') + '</span><span class="open-mark">↗</span></div></article>';
     }).join('');
     const empty = items.length === 0;
     $('emptyState').hidden = !empty; $('linkGrid').hidden = empty;
