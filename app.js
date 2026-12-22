@@ -37,6 +37,7 @@ export const LOCAL_LINKS = [
   { id: 'local-qianchuan', title: '千川素材 · 爆款拆解（起号工作台）', url: 'http://127.0.0.1:8765/', category: '电商素材与编导', tags: ['本地', '千川', '电商'], note: '功能：按千川账户 ID 只读抓取近 7 天消耗 Top10，下载视频抽帧、八类自动归类并出报告入库 · 8765 端口', favorite: true, env: 'local', source: 'local' },
   { id: 'local-rea-video', title: 'rea-video · 视频逆向拆解', url: 'http://127.0.0.1:8766/', category: '电商素材与编导', tags: ['本地', '视频拆解'], note: '功能：逐镜头逆向拆解视频，识别实拍/AI/3D，含字幕 OCR、剪辑包装、声音分离与复刻方案 · 8766 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-director', title: '编导工作台 · Director Workbench', url: 'http://127.0.0.1:8767/', category: '电商素材与编导', tags: ['本地', '编导', '混剪'], note: '功能：四阶段编导流程，含热点榜、拆片反推、爆款升级、AI 创作画布、千川一键混剪与合规查重 · 8767 端口', favorite: false, env: 'local', source: 'local' },
+  { id: 'local-github-daily-dashboard-8769', title: 'GitHub Daily Dashboard', url: 'http://127.0.0.1:8769/dashboard/github_daily_dashboard.html', category: '开发与工具调试', tags: ['本地', 'GitHub', '仪表盘'], note: '功能：本地 GitHub 日报仪表盘入口 · 8769 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-rea-workbench', title: '一键拆解复刻工作台', url: 'http://127.0.0.1:3847/', category: '开发与工具调试', tags: ['本地', '复刻'], note: '功能：关键词发现软件/网址 → 独立拆解 → 执行难度评分 → 生成可运行复刻项目 · 3847 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-craft-studio', title: 'Craft Anything Studio', url: 'http://127.0.0.1:8901/', category: '开发与工具调试', tags: ['本地', '工具调试'], note: '功能：334 个工具按 toolset 分组的运行调试台，选择工具并执行查看输出 · 8901 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-kezhuyitou', projectKey: 'kezhuyitou', title: '可猪一头 · 办公百宝箱（本地）', url: 'http://127.0.0.1:18765/', category: '办公效率与工具箱', tags: ['本地', '办公'], note: '功能：本地优先的办公处理台，支持格式转换、OCR、PDF 合并拆分、会议助手、文件搜索与票据台账 · 18765 端口', favorite: false, env: 'local', source: 'local' },
@@ -63,7 +64,7 @@ export function dedupeProjectLinks(links) {
 export function reconcileSavedLinks(links) {
   const deduped = dedupeProjectLinks(links);
   const ids = new Set(deduped.map(link => link.id));
-  const newPresetIds = new Set(['site-link-hub', 'site-family-menu', 'local-ecommerce-ops-5173']);
+  const newPresetIds = new Set(['site-link-hub', 'site-family-menu', 'local-ecommerce-ops-5173', 'local-github-daily-dashboard-8769']);
   const missing = [...PUBLIC_SITE_LINKS, ...LOCAL_LINKS].filter(link => newPresetIds.has(link.id) && !ids.has(link.id));
   return dedupeProjectLinks([...deduped, ...missing]);
 }
