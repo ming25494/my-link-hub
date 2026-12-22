@@ -1,0 +1,4 @@
+*.bak*
+VERIFICATION.txt
+node_modules/
+_site/
