@@ -58,6 +58,12 @@ export function dedupeProjectLinks(links) {
   }
   return result;
 }
+export function reconcileSavedLinks(links) {
+  const deduped = dedupeProjectLinks(links);
+  const ids = new Set(deduped.map(link => link.id));
+  const newLocalPresets = LOCAL_LINKS.filter(link => link.id === 'local-ecommerce-ops-5173' && !ids.has(link.id));
+  return [...deduped, ...newLocalPresets];
+}
 export const ALL_PRESET_LINKS = dedupeProjectLinks([...SESSION_LINKS, ...PUBLIC_SITE_LINKS, ...LOCAL_LINKS, ...CHROME_BOOKMARKS]);
 
 export function normalizeUrl(value) {
@@ -147,9 +153,9 @@ if (typeof document !== 'undefined') {
       if (saved !== null) {
         const data = JSON.parse(saved);
         if (Array.isArray(data)) {
-          const deduped = dedupeProjectLinks(data);
-          if (deduped.length !== data.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(deduped));
-          return deduped;
+          const reconciled = reconcileSavedLinks(data);
+          if (JSON.stringify(reconciled) !== JSON.stringify(data)) localStorage.setItem(STORAGE_KEY, JSON.stringify(reconciled));
+          return reconciled;
         }
       }
     } catch { /* ignore corrupt local data and show the demo */ }
