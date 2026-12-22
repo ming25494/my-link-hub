@@ -125,3 +125,10 @@ DELIVERABLE ARTIFACTS (reopened; text first line, binary image magic bytes):
 /Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-kezhuyitou.jpg | relative=previews/site-kezhuyitou.jpg | bytes=60210 | sha256=69bb53c8b76f094a488c5c55f0a194b6f2879001e7f44503220eb7f4549301d3 | readback=ffd8ff
 /Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-link-hub.jpg | relative=previews/site-link-hub.jpg | bytes=58790 | sha256=16041bb2fb08681c0685f153eae64b6f7ded48425e23e5f1da26ffe6c3567827 | readback=ffd8ff
 /Users/a11/orca/workspaces/电商实现打造/项目复刻/my-link-hub/previews/site-slowride.jpg | relative=previews/site-slowride.jpg | bytes=50183 | sha256=3e69c4f64f57e2009be0364c2dca40f3e8f8a86d943f37f256702bb0da358e85 | readback=ffd8ff
+
+PUBLIC DEPLOYMENT READBACK
+Commit: 8613fc9cdd55740bceda6043e89a704d69965af7
+GitHub Pages workflow: 8613fc9 success
+https://ming25494.github.io/my-link-hub/: HTTP 200
+https://ming25494.github.io/my-link-hub/previews.js: HTTP 200; manifest entries=28
+All 28 image assets: HTTP 200
