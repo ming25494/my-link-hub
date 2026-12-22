@@ -117,8 +117,8 @@ export const PAGE_PREVIEWS = {
   },
   "https://2fa.fun/": {
     "file": "previews/chrome-2fa-fun.jpg",
-    "status": "cached",
-    "reason": "本轮抓取失败，沿用已验证的网页预览"
+    "status": "placeholder",
+    "reason": "网页截图超时，使用说明性占位图（非真实网页截图）"
   },
   "https://yuanchengqu.com/app#wb": {
     "file": "previews/chrome-yuanflow.jpg",
