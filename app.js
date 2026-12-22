@@ -30,6 +30,7 @@ export const PUBLIC_SITE_LINKS = [
 
 export const LOCAL_LINKS = [
   { id: 'local-link-hub', title: '网址入口 · 我的工作台', url: 'http://127.0.0.1:4173/', category: '网址与书签管理', tags: ['本地', '网址入口'], note: '功能：个人网址聚合页，支持搜索、分类、收藏、书签导入与 JSON 备份 · 4173 端口', favorite: true, env: 'local', source: 'local' },
+  { id: 'local-ecommerce-ops-5173', title: '电商经营工作台 · Gentelella Ops', url: 'http://127.0.0.1:5173/', category: '办公效率与工具箱', tags: ['本地', '电商', '经营工作台'], note: '功能：本地电商经营工作台入口 · 5173 端口', favorite: false, env: 'local', source: 'local' },
   { id: 'local-huiliu', projectKey: 'huiliu-workspace', title: '汇流 · 猫咪 AI 工作区（本地）', url: 'http://127.0.0.1:4317/', category: 'AI 对话与创作', tags: ['本地', 'AI 工作台'], note: '功能：本地多模型 AI 对话，网页内直连 WorkBuddy / Antigravity，API Key 暂存本机内存 · 4317 端口', favorite: true, env: 'local', source: 'local' },
   { id: 'local-qianchuan', title: '千川素材 · 爆款拆解（起号工作台）', url: 'http://127.0.0.1:8765/', category: '电商素材与编导', tags: ['本地', '千川', '电商'], note: '功能：按千川账户 ID 只读抓取近 7 天消耗 Top10，下载视频抽帧、八类自动归类并出报告入库 · 8765 端口', favorite: true, env: 'local', source: 'local' },
   { id: 'local-rea-video', title: 'rea-video · 视频逆向拆解', url: 'http://127.0.0.1:8766/', category: '电商素材与编导', tags: ['本地', '视频拆解'], note: '功能：逐镜头逆向拆解视频，识别实拍/AI/3D，含字幕 OCR、剪辑包装、声音分离与复刻方案 · 8766 端口', favorite: false, env: 'local', source: 'local' },
